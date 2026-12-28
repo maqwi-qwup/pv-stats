@@ -25,6 +25,8 @@ Entwickelt und im Einsatz an einer Anlage mit zwei PV-Strings und Batterie. Anla
 
 ## Installation
 
+Ausführlich, Schritt für Schritt: [docs/ANLEITUNG.md](docs/ANLEITUNG.md). Kurzfassung:
+
 Zuerst prüfen, ob der Wechselrichter antwortet (IP-Adresse anpassen; braucht nur Python):
 
 ```bash

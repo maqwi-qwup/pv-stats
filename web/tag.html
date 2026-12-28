@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PV · Tagesverlauf</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header id="kopf"></header>
+  <script src="assets/navigation.js"></script>
+
+  <main>
+    <div class="werkzeuge">
+      <div class="blaettern">
+        <button class="pfeil" id="zurueck" title="Vorheriger Tag (←)">‹</button>
+        <input type="date" id="datum" aria-label="Tag wählen">
+        <button class="pfeil" id="vor" title="Nächster Tag (→)">›</button>
+        <button id="letzter" title="Letzter Tag mit Daten">Neuester Tag</button>
+      </div>
+    </div>
+
+    <h2 class="zeitraum" id="titel">&nbsp;</h2>
+    <div class="meldung" id="meldung"></div>
+
+    <div class="kennzahlen" id="kennzahlen"></div>
+
+    <div class="diagramm"><canvas id="chart"></canvas></div>
+    <p class="hinweis">Klick auf einen Eintrag der Legende blendet die Datenreihe ein oder aus. Pfeiltasten ← → blättern.</p>
+  </main>
+
+  <script src="assets/chart.umd.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/tag.js"></script>
+</body>
+</html>

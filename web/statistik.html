@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PV · Statistik</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header id="kopf"></header>
+  <script src="assets/navigation.js"></script>
+
+  <main>
+    <div class="werkzeuge">
+      <div class="blaettern">
+        <button class="pfeil" id="zurueck" title="Vorheriger Monat (←)">‹</button>
+        <select id="monat" aria-label="Monat"></select>
+        <button class="pfeil" id="vor" title="Nächster Monat (→)">›</button>
+      </div>
+    </div>
+
+    <h2 class="zeitraum" id="titel">&nbsp;</h2>
+    <div class="meldung" id="meldung"></div>
+
+    <div class="tabelle" id="tabelle"></div>
+    <p class="hinweis">Gezählte Tage: Anzahl von allen Tagen mit Daten, der Balken zeigt den Anteil. Quoten und Durchschnitte beziehen sich auf alle Tage des Zeitraums.
+      Klick auf ein Datum öffnet den Tagesverlauf. Die Statistiken sind in <code>inc/statistiken.php</code> definiert und lassen sich dort ergänzen.</p>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/statistik.js"></script>
+</body>
+</html>

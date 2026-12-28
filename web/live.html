@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PV live</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/live.css">
+</head>
+<body>
+<header id="kopf"></header>
+<script src="assets/navigation.js"></script>
+
+<main class="live">
+  <div class="live-leiste">
+    <h1>Live</h1>
+    <div class="live-steuerung">
+      <span id="status" class="live-status">verbinde …</span>
+      <div class="live-takt" role="group" aria-label="Aktualisierung">
+        <button type="button" data-takt="5">5 s</button>
+        <button type="button" data-takt="10">10 s</button>
+      </div>
+      <a class="live-link" href="statistik.html">Statistik →</a>
+    </div>
+  </div>
+
+  <svg class="live-grafik" viewBox="0 0 700 460" role="img" aria-label="Stromflüsse">
+    <!-- Stern um den Wechselrichter: Spur + animierter Fluss (positiv = in Zeichenrichtung) -->
+    <g class="leitungen">
+      <path class="spur" d="M350 116 V184"/>
+      <path class="spur" d="M350 276 V344"/>
+      <path class="spur" d="M136 230 H304"/>
+      <path class="spur" d="M396 230 H564"/>
+      <path id="f-pv"   class="fluss pv"   d="M350 116 V184"/>  <!-- PV -> WR -->
+      <path id="f-bat"  class="fluss bat"  d="M350 276 V344"/>  <!-- WR -> Batterie (laden) -->
+      <path id="f-netz" class="fluss netz" d="M136 230 H304"/>  <!-- Netz -> WR (Bezug) -->
+      <path id="f-haus" class="fluss haus" d="M396 230 H564"/>  <!-- WR -> Haus -->
+    </g>
+    <g class="leitungswerte">
+      <text id="f-pv-wert"   x="364" y="155"/>
+      <text id="f-bat-wert"  x="336" y="315" text-anchor="end"/>
+      <text id="f-netz-wert" x="220" y="216" text-anchor="middle"/>
+      <text id="f-haus-wert" x="480" y="216" text-anchor="middle"/>
+    </g>
+
+    <!-- PV-Module -->
+    <g class="knoten pv" transform="translate(350 70)">
+      <circle r="46"/>
+      <g class="symbol">
+        <rect x="-21" y="-14" width="42" height="28" rx="2"/>
+        <path d="M-7 -14 V14 M7 -14 V14 M-21 0 H21"/>
+      </g>
+      <text class="name" x="62" y="-6">PV-Module</text>
+      <text id="w-pv" class="wert" x="62" y="18">–</text>
+      <text id="w-pv-ab" class="klein" x="62" y="38"></text>
+    </g>
+
+    <!-- Wechselrichter (Mitte) -->
+    <g class="knoten wr" transform="translate(350 230)">
+      <circle r="46"/>
+      <g class="symbol">
+        <rect x="-16" y="-21" width="32" height="42" rx="3"/>
+        <path d="M-9 2 q4.5 -10 9 0 t9 0"/>
+      </g>
+      <text class="name" x="58" y="66">Wechselrichter</text>
+      <text id="w-wr" class="wert" x="58" y="90">–</text>
+      <text id="w-wr-art" class="klein" x="58" y="110"></text>
+    </g>
+
+    <!-- Batterie -->
+    <g class="knoten bat" transform="translate(350 390)">
+      <circle r="46"/>
+      <g class="symbol">
+        <rect x="-5" y="-24" width="10" height="4" rx="1"/>
+        <rect x="-13" y="-20" width="26" height="42" rx="3"/>
+        <rect id="bat-fuell" class="fuellung" x="-9" y="18" width="18" height="0"/>
+      </g>
+      <text class="name" x="62" y="-14">Batterie</text>
+      <text id="w-soc" class="wert" x="62" y="10">–</text>
+      <text id="w-bat" class="klein" x="62" y="30"></text>
+    </g>
+
+    <!-- Netz (links) -->
+    <g class="knoten netz" transform="translate(90 230)">
+      <circle r="46"/>
+      <g class="symbol">
+        <path d="M-12 24 L-4 -20 H4 L12 24 M-17 -10 H17 M-10 4 H10 M-4 -20 L0 -27 L4 -20 M-9 10 L7 -10 M9 10 L-7 -10"/>
+      </g>
+      <text class="name" y="-62" text-anchor="middle">Netz</text>
+      <text id="w-netz" class="wert" y="78" text-anchor="middle">–</text>
+      <text id="w-netz-art" class="klein" y="98" text-anchor="middle"></text>
+    </g>
+
+    <!-- Haus (rechts) -->
+    <g class="knoten haus" transform="translate(610 230)">
+      <circle r="46"/>
+      <g class="symbol">
+        <path d="M-21 2 L0 -19 L21 2 M-15 -4 V21 H15 V-4"/>
+        <rect x="-4" y="9" width="8" height="12"/>
+      </g>
+      <text class="name" y="-62" text-anchor="middle">Haus</text>
+      <text id="w-haus" class="wert" y="78" text-anchor="middle">–</text>
+      <text id="w-autarkie" class="klein" y="98" text-anchor="middle"></text>
+    </g>
+  </svg>
+
+  <h2>Heute</h2>
+  <div class="live-kacheln">
+    <div class="kachel pv"><span>PV-Erzeugung</span><b id="h-pv">–</b></div>
+    <div class="kachel haus"><span>Hausverbrauch</span><b id="h-haus">–</b></div>
+    <div class="kachel netz"><span>Einspeisung</span><b id="h-einspeisung">–</b></div>
+    <div class="kachel netz"><span>Netzbezug</span><b id="h-bezug">–</b></div>
+    <div class="kachel bat"><span>Autarkie</span><b id="h-autarkie">–</b></div>
+  </div>
+  <p class="live-fuss">
+    <a href="tag.html">Tagesverlauf</a> · <a href="energie.html">Energie</a> · <a href="statistik.html">Statistik</a>
+  </p>
+</main>
+
+<script src="assets/live.js"></script>
+</body>
+</html>

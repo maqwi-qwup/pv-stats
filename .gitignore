@@ -1,0 +1,8 @@
+# Zugangsdaten und lokale Einstellungen: nie einchecken
+config.env
+web/inc/config.php
+
+# Laufzeitdaten
+*.log
+__pycache__/
+venv/

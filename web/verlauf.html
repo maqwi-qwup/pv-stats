@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PV · Jahreskurven</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header id="kopf"></header>
+  <script src="assets/navigation.js"></script>
+
+  <main>
+    <div class="werkzeuge">
+      <label class="feld">Wert
+        <select id="feld" aria-label="Wert"></select>
+      </label>
+      <div class="blaettern">
+        <button class="pfeil" id="zurueck" title="Vorheriger Monat (←)">‹</button>
+        <select id="zeitraum" aria-label="Zeitraum"></select>
+        <button class="pfeil" id="vor" title="Nächster Monat (→)">›</button>
+      </div>
+      <span class="abstand"></span>
+      <div class="umschalter" id="modi" role="group" aria-label="Darstellung">
+        <button data-modus="tag" title="Wert jedes einzelnen Tages">Tageswerte</button>
+        <button data-modus="kumuliert" title="Aufsummiert seit Beginn des Zeitraums">Kumuliert</button>
+        <button data-modus="monat" title="Summe je Monat (nur ganzes Jahr)">Monatssummen</button>
+      </div>
+      <label class="feld" title="Gleitender Durchschnitt der letzten Tage (nur bei Tageswerten)">Glättung
+        <select id="mittel" aria-label="Gleitender Durchschnitt">
+          <option value="0">keine</option>
+          <option value="3">Ø 3 Tage</option>
+          <option value="7">Ø 7 Tage</option>
+          <option value="14">Ø 14 Tage</option>
+          <option value="28">Ø 28 Tage</option>
+        </select>
+      </label>
+    </div>
+
+    <h2 class="zeitraum" id="titel">&nbsp;</h2>
+    <div class="meldung" id="meldung"></div>
+
+    <div class="kennzahlen" id="kennzahlen"></div>
+
+    <div class="diagramm"><canvas id="chart"></canvas></div>
+    <p class="hinweis">Eine Kurve je Jahr. Die Glättung zeigt je Tag den Durchschnitt dieses und der vorherigen Tage, auch über Monats- und Jahresgrenzen hinweg. Klick auf die Legende blendet ein Jahr ein oder aus.
+      Kacheln zeigen die Summe des Zeitraums je Jahr; * = nicht für alle Tage Daten vorhanden.</p>
+  </main>
+
+  <script src="assets/chart.umd.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/verlauf.js"></script>
+</body>
+</html>

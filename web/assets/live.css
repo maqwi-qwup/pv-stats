@@ -1,0 +1,98 @@
+/* Live-Seite: Stromflüsse. Farben wie im Tagesverlauf
+   (PV rot, Verbrauch grau, Netz türkis, Batterie grün). Hell/dunkel über currentColor. */
+.live {
+  --pv: #e0483e;
+  --haus: #8a8f98;
+  --netz: #1fa2a8;
+  --bat: #2e9e5b;
+  --wr: #6b7280;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px 32px;
+}
+.live h1 { margin: 0; font-size: 1.5rem; }
+.live h2 { font-size: 1.1rem; margin: 8px 0 10px; }
+
+.live-leiste {
+  display: flex; flex-wrap: wrap; gap: 8px 16px;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 4px;
+}
+.live-steuerung { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.live-status { font-size: .9rem; opacity: .75; }
+.live-status.warnung { color: #c77700; opacity: 1; }
+.live-status.fehler  { color: #d33;    opacity: 1; }
+
+.live-takt { display: inline-flex; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 6px; overflow: hidden; }
+.live-takt button {
+  font: inherit; font-size: .85rem; padding: 3px 10px; border: 0;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.live-takt button.aktiv { background: color-mix(in srgb, currentColor 15%, transparent); font-weight: 600; }
+.live-link {
+  font-size: .9rem; padding: 4px 12px; border-radius: 6px; text-decoration: none; color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.live-link:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+/* Grafik */
+.live-grafik { display: block; width: 100%; height: auto; max-height: 70vh; }
+.live-grafik text { fill: currentColor; font-size: 15px; }
+.live-grafik .name  { font-size: 14px; opacity: .7; }
+.live-grafik .wert  { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.live-grafik .klein { font-size: 13px; opacity: .7; font-variant-numeric: tabular-nums; }
+.leitungswerte text { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.knoten circle { fill: color-mix(in srgb, currentColor 5%, transparent); stroke-width: 3; }
+.knoten .symbol { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.knoten.pv   circle, .knoten.pv   .symbol { stroke: var(--pv); }
+.knoten.wr   circle, .knoten.wr   .symbol { stroke: var(--wr); }
+.knoten.bat  circle, .knoten.bat  .symbol { stroke: var(--bat); }
+.knoten.netz circle, .knoten.netz .symbol { stroke: var(--netz); }
+.knoten.haus circle, .knoten.haus .symbol { stroke: var(--haus); }
+.knoten.bat .fuellung { fill: var(--bat); stroke: none; transition: height .6s, y .6s; }
+
+.spur { fill: none; stroke: color-mix(in srgb, currentColor 15%, transparent); stroke-width: 4; stroke-linecap: round; }
+.fluss {
+  fill: none; stroke-linecap: round; stroke-width: 6;
+  stroke-dasharray: 1 16; opacity: 0; transition: opacity .3s;
+}
+.fluss.pv   { stroke: var(--pv); }
+.fluss.bat  { stroke: var(--bat); }
+.fluss.netz { stroke: var(--netz); }
+.fluss.haus { stroke: var(--haus); }
+.fluss.aktiv { opacity: 1; animation: live-fluss 1.5s linear infinite; }
+@keyframes live-fluss { to { stroke-dashoffset: -17; } }
+#f-pv-wert   { fill: var(--pv); }
+#f-haus-wert { fill: var(--haus); }
+#f-bat-wert  { fill: var(--bat); }
+#f-netz-wert { fill: var(--netz); }
+
+/* Schmale Bildschirme: Grafik wird verkleinert, Schrift darin größer setzen */
+@media (max-width: 600px) {
+  .live-grafik .name  { font-size: 19px; }
+  .live-grafik .wert  { font-size: 30px; }
+  .live-grafik .klein { font-size: 16px; }
+  .leitungswerte text { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluss.aktiv { animation: none; stroke-dasharray: none; stroke-width: 4; }
+}
+
+/* Kacheln */
+.live-kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kachel {
+  padding: 10px 12px; border-radius: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  border-left: 4px solid var(--wr);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.kachel span { font-size: .85rem; opacity: .7; }
+.kachel b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.kachel.pv   { border-left-color: var(--pv); }
+.kachel.haus { border-left-color: var(--haus); }
+.kachel.netz { border-left-color: var(--netz); }
+.kachel.bat  { border-left-color: var(--bat); }
+.live-fuss { margin-top: 18px; font-size: .9rem; opacity: .8; }
+.live-fuss a { color: inherit; }

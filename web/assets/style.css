@@ -1,0 +1,197 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #667085;
+  --border: #dde1e6;
+  --accent: #0b7d8a;
+  --accent-text: #ffffff;
+  --grid: rgba(0, 0, 0, 0.08);
+  --warn-bg: #fff4e5;
+  --warn-text: #7a4b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --card: #1e2125;
+    --text: #e6e8eb;
+    --muted: #9aa3ae;
+    --border: #33383f;
+    --accent: #2bb3c0;
+    --accent-text: #0d1114;
+    --grid: rgba(255, 255, 255, 0.09);
+    --warn-bg: #3a2c12;
+    --warn-text: #f5d08a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+
+nav.seiten { display: flex; gap: 4px; }
+nav.seiten a {
+  padding: 6px 14px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+nav.seiten a:hover { background: var(--bg); }
+nav.seiten a.aktiv { background: var(--accent); color: var(--accent-text); }
+
+main { max-width: 1400px; margin: 0 auto; padding: 16px 20px 32px; }
+
+.werkzeuge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.werkzeuge .abstand { flex: 1; }
+
+button, input[type="date"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.pfeil { width: 38px; padding: 6px 0; font-size: 17px; line-height: 1; }
+
+.umschalter { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.umschalter button { border: 0; border-radius: 0; border-right: 1px solid var(--border); }
+.umschalter button:last-child { border-right: 0; }
+.umschalter button.aktiv { background: var(--accent); color: var(--accent-text); }
+
+h2.zeitraum { font-size: 20px; font-weight: 600; margin: 4px 0 12px; }
+
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.kachel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--farbe, var(--border));
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: opacity 0.15s;
+}
+.kachel.aus { opacity: 0.4; }
+.kachel .name { font-size: 12px; color: var(--muted); }
+.kachel .wert { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kachel .einheit { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 2px; }
+
+.diagramm {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  height: min(62vh, 620px);
+  min-height: 340px;
+}
+
+.meldung {
+  display: none;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.meldung.sichtbar { display: block; }
+
+.hinweis { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+@media (max-width: 600px) {
+  header { gap: 10px; padding: 10px 16px; }
+  main { padding: 12px 16px 24px; }
+  .werkzeuge .abstand { display: none; }
+}
+
+.blaettern { display: flex; align-items: center; gap: 8px; }
+
+/* Tabelle (Jahresvergleich) */
+.tabelle {
+  margin-top: 12px;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.tabelle table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabelle th, .tabelle td { padding: 7px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tabelle thead th { text-align: right; font-weight: 600; vertical-align: bottom; }
+.tabelle thead th:first-child { text-align: left; color: var(--muted); font-weight: 400; }
+.tabelle thead small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.tabelle tbody th { text-align: left; font-weight: 400; }
+.tabelle td { text-align: right; }
+.tabelle tr:last-child th, .tabelle tr:last-child td { border-bottom: 0; }
+.tabelle tr.feld { cursor: pointer; }
+.tabelle tr.feld:hover { background: var(--bg); }
+.tabelle .aus { opacity: 0.4; }
+.tabelle td.teilweise { font-style: italic; color: var(--muted); }
+.tabelle tr.tage th, .tabelle tr.tage td { color: var(--muted); font-size: 13px; }
+.punkt { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+
+/* Auswahllisten */
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+label.feld { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+label.feld select { color: var(--text); }
+
+/* Statistik-Tabelle */
+.tabelle table.statistik td { text-align: left; min-width: 120px; vertical-align: top; }
+.tabelle table.statistik thead th { text-align: left; }
+.tabelle table.statistik tbody th { white-space: normal; min-width: 220px; vertical-align: top; }
+.tabelle table.statistik tbody th small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.tabelle table.statistik td:last-child { background: var(--bg); }
+.tabelle td.leer { color: var(--muted); }
+.anzahl b { font-size: 18px; }
+.anzahl small, .anteil { color: var(--muted); font-size: 12px; }
+.balken { height: 6px; border-radius: 3px; background: var(--border); margin: 4px 0 2px; overflow: hidden; }
+.balken span { display: block; height: 100%; background: var(--accent); }
+
+/* Viele Seiten: Navigation scrollt auf schmalen Bildschirmen seitlich */
+nav.seiten { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+nav.seiten a { flex: none; white-space: nowrap; }
+.tabelle table.statistik tr.gruppe th {
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding-top: 12px;
+}
+.tabelle table.statistik a { color: var(--accent); text-decoration: none; }
+.tabelle table.statistik a:hover { text-decoration: underline; }
